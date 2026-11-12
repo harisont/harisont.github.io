@@ -58,12 +58,14 @@ shutdown +n
 
 ### At a specific time
 ```bash
-echo 'notify-send "notification text"' | at hh:mm
+echo 'notify-send -t 0 "notification text"' | at hh:mm
 ```
+
+(counterintuitively when you look at the manpage, the `-t 0` is essential for this to work reliably on my Manjaro i3 installs)
 
 ### After `n` minutes, hours, days, or weeks
 ```bash
-echo 'notify-send "notification text"' | at now + n unit
+echo 'notify-send -t 0 "notification text"' | at now + n unit
 ```
 
 ### Making the notification more (or less) annoying
@@ -71,7 +73,7 @@ echo 'notify-send "notification text"' | at now + n unit
 Use the `-u` flag:
 
 ```bash
-notify-send "notification text" -u level # level: critical|normal|low
+notify-send -t 0 -u level "notification text" # level: critical|normal|low
 ```
 
 ## Spring cleaning
