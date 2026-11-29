@@ -19,6 +19,8 @@ This is a growing (but eventually, hopefully, shrinking) collection of shell com
   - [Cleaning up the pip package cache](#cleaning-up-the-pip-package-cache)
   - [Removing unused Python virtualenvs](#removing-unused-python-virtualenvs)
 - [Copying files via ssh](#copying-files-via-ssh)
+- [Git](#git)
+  - [Completely removing a file from the commit history](#completely-removing-a-file-from-the-commit-history)
 - [Text processing](#text-processing)
   - [Removing the diabolical non-unix newline characters](#removing-the-diabolical-non-unix-newline-characters)
 - [Audio processing](#audio-processing)
@@ -104,6 +106,17 @@ For example, to copy a local file to a remote host:
 ```
 scp scp -r loxal/path hostname:remote/path
 ```
+
+## Git
+
+### Completely removing a file from the commit history
+```bash
+git filter-branch --force --index-filter \ 
+'git rm --cached --ignore-unmatch path/to/file/condemned/to/damnatio/memoriae' \
+--prune-empty --tag-name-filter cat -- --all
+```
+
+(useful for secret and/or large files that were accidentally committed and/or pushed)
 
 ## Text processing
 
