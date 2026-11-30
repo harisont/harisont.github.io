@@ -19,6 +19,8 @@ This is a growing (but eventually, hopefully, shrinking) collection of shell com
   - [Cleaning up the pip package cache](#cleaning-up-the-pip-package-cache)
   - [Removing unused Python virtualenvs](#removing-unused-python-virtualenvs)
 - [Copying files via ssh](#copying-files-via-ssh)
+- [Git](#git)
+  - [Completely removing a file from the commit history](#completely-removing-a-file-from-the-commit-history)
 - [Text processing](#text-processing)
   - [Removing the diabolical non-unix newline characters](#removing-the-diabolical-non-unix-newline-characters)
 - [Audio processing](#audio-processing)
@@ -58,12 +60,14 @@ shutdown +n
 
 ### At a specific time
 ```bash
-echo 'notify-send "notification text"' | at hh:mm
+echo 'notify-send -t 0 "notification text"' | at hh:mm
 ```
+
+(counterintuitively when you look at the manpage, the `-t 0` is essential for this to work reliably on my Manjaro i3 installs)
 
 ### After `n` minutes, hours, days, or weeks
 ```bash
-echo 'notify-send "notification text"' | at now + n unit
+echo 'notify-send -t 0 "notification text"' | at now + n unit
 ```
 
 ### Making the notification more (or less) annoying
@@ -71,7 +75,7 @@ echo 'notify-send "notification text"' | at now + n unit
 Use the `-u` flag:
 
 ```bash
-notify-send "notification text" -u level # level: critical|normal|low
+notify-send -t 0 -u level "notification text" # level: critical|normal|low
 ```
 
 ## Spring cleaning
@@ -102,6 +106,17 @@ For example, to copy a local file to a remote host:
 ```
 scp scp -r loxal/path hostname:remote/path
 ```
+
+## Git
+
+### Completely removing a file from the commit history
+```bash
+git filter-branch --force --index-filter \ 
+'git rm --cached --ignore-unmatch path/to/file/condemned/to/damnatio/memoriae' \
+--prune-empty --tag-name-filter cat -- --all
+```
+
+(useful for secret and/or large files that were accidentally committed and/or pushed)
 
 ## Text processing
 
