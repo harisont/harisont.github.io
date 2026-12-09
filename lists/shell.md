@@ -18,7 +18,9 @@ This is a growing (but eventually, hopefully, shrinking) collection of shell com
   - [Cleaning the Yay package cache](#cleaning-the-yay-package-cache)
   - [Cleaning up the pip package cache](#cleaning-up-the-pip-package-cache)
   - [Removing unused Python virtualenvs](#removing-unused-python-virtualenvs)
-- [Copying files via ssh](#copying-files-via-ssh)
+- [Working with remote servers](#working-with-remote-servers)
+  - [Copying files via ssh](#copying-files-via-ssh)
+  - [Executing a command remotely](#executing-a-command-remotely)
 - [Git](#git)
   - [Completely removing a file from the commit history](#completely-removing-a-file-from-the-commit-history)
 - [Text processing](#text-processing)
@@ -99,12 +101,20 @@ Use [Herb](https://github.com/daherb)'s heroic interactive one-liner:
 for filename in $(find . -path '*/bin/activate.csh'); do filepath=$(echo $filename | sed 's/\/bin\/activate.csh//g'); echo "Remove $filepath? (y/n)" ; read result; if [[ $result = "y" ]]; then rm -R $filepath; fi; done
 ```
 
-## Copying files via ssh
+## Working with remote servers
+In the examples belowm, if the `username` is the same on the local and remote machine, it can be skipped.
+
+### Copying files via ssh
 Use `scp`, which is just like `cp` but can take path to remote machines as well. 
 For example, to copy a local file to a remote host:
 
+```bash
+scp -r local/path username@servername:remote/path
 ```
-scp scp -r loxal/path hostname:remote/path
+
+### Executing a command remotely
+```bash
+ssh username@servername -t 'command'
 ```
 
 ## Git
@@ -175,6 +185,6 @@ where the class to be used in the i3 config is the second one, `VSCodium`.
 ## Configuring `lightdm`
 Especially useful for the greeter I use, `lightdm-sleek-greeter`:
 
-```
+```bash
 sudo lightdm-settings
 ```
