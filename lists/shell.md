@@ -114,8 +114,10 @@ scp -r local/path username@servername:remote/path
 
 ### Executing a command remotely
 ```bash
-ssh username@servername -t 'command'
+ssh username@servername 'command'
 ```
+
+(with the `-t` flag if the command is an interactive program, such as `less`. Without `-t`, it behaves like `cat`)
 
 ## Git
 
