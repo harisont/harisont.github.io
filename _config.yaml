@@ -22,6 +22,9 @@ minima:
   skin: dark
   date_format: "%-d %B %Y"
   social_links:
+    - title: Codeberg
+      icon: codeberg
+      url: "https://codeberg.org/harisont"
     - title: GitHub
       icon: github
       url: "https://github.com/harisont"
