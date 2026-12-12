@@ -3,6 +3,13 @@ title: Arianna Masciolini
 layout: base
 ---
 
+> ## **Important note**
+> You are visiting an **outdated version** of this website, which has recently moved from GitHub pages to a broken laptop in my closet.
+> The latest changes are available at [harisont.cc](https://harisont.cc/), while this address will eventually stop working. 
+> See you there!
+
+---
+
 ### ¡Ciao, hi, hej and hola!
 I am Arianna ([`PronType=Prs|Number=Sing|Gender=Fem`](https://universaldependencies.org/u/feat/index.html)), a computational linguist in the making.
 This website is the [standard output](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_(stdout)) for all of my [_otium_](https://en.wikipedia.org/wiki/Otium), from personal projects to academic endeavors (the line is blurred):
