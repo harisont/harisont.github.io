@@ -23,9 +23,9 @@ I have also contributed to:
 - various processing tools for [the MultiGEC dataset for Multilingual Grammatical Error Correction](https://github.com/spraakbanken/multigec-2025) and [the SweLL Swedish Learner Language corpus](https://github.com/spraakbanken/SweLL-scripts) 
 
 ## LaTeX themes & templates
-- [__lucid__](https://github.com/harisont/lucid), the beamer theme I use for 100% of my presentations since 2018, recently revamped
+- [__lucid__](https://codeberg.org/harisont/lucid), the beamer theme I use for 100% of my presentations since 2018, recently revamped
 - [__GUnofficial-poster-template__](https://github.com/harisont/GUnofficial-poster-template), ~~the only poster template I will ever use if I forced to make another poster~~ (actually, my colleague [Staffan Melin](https://spraakbanken.gu.se/en/about/staff/staffan) made [a Språkbanken-themed version of this template](https://github.com/spraakbanken/communication/tree/main/templates_latex/poster_phd_a0), which looks way cooler)
 
 ## Misc
-- [__me-tadah__](https://github.com/harisont/me-tadah), the simplest possible ebook metadata editor
+- [__me-tadah__](https://codeberg.org/harisont/me-tadah), the simplest possible ebook metadata editor
 - [__Librery__](https://github.com/harisont/Librery), the first and probably last complete Android app I'll ever have the patience to write
